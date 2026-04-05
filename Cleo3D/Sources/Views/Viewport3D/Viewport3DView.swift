@@ -33,6 +33,7 @@ struct Viewport3DView: NSViewRepresentable {
         if appState.simulationState == .running || appState.simulationState == .paused {
             context.coordinator.updateSimulatedGarments(
                 clothStates: appState.clothStates,
+                clothIndices: appState.clothIndices,
                 pieces: appState.scene.patternPieces,
                 materials: appState.scene.materials
             )
@@ -76,6 +77,7 @@ struct Viewport3DView: NSViewRepresentable {
 
         func updateSimulatedGarments(
             clothStates: [UUID: ClothState],
+            clothIndices: [UUID: [UInt32]],
             pieces: [PatternPiece],
             materials: [FabricMaterial]
         ) {
@@ -92,12 +94,13 @@ struct Viewport3DView: NSViewRepresentable {
 
             var meshes: [(TriangleMesh, SIMD4<Float>)] = []
             for (i, piece) in pieces.enumerated() {
-                if let state = clothStates[piece.id] {
+                if let state = clothStates[piece.id],
+                   let indices = clothIndices[piece.id] {
                     var mesh = TriangleMesh(
                         positions: state.particles.map(\.position),
                         normals: [],
-                        uvs: piece.vertices.map { TexCoord($0.x, $0.y) },
-                        indices: Self.triangulateIndices(vertexCount: state.particles.count)
+                        uvs: [],
+                        indices: indices
                     )
                     mesh.recomputeFlatNormals()
                     meshes.append((mesh, garmentColors[i % garmentColors.count]))

@@ -36,7 +36,19 @@ struct Cleo3DApp: App {
                 }
             }
 
-            CommandGroup(after: .saveItem) {
+            CommandGroup(replacing: .saveItem) {
+                Button("Save Project...") {
+                    appState.saveProject()
+                }
+                .keyboardShortcut("s", modifiers: .command)
+
+                Button("Open Project...") {
+                    appState.openProject()
+                }
+                .keyboardShortcut("o", modifiers: .command)
+
+                Divider()
+
                 Button("Export OBJ...") {
                     appState.exportOBJ()
                 }

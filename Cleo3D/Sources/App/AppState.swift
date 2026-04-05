@@ -1,6 +1,9 @@
 import SwiftUI
+import AppKit
 import Cleo3DCore
+import Cleo3DImportExport
 import Combine
+import UniformTypeIdentifiers
 
 /// Template types for new projects
 enum GarmentTemplate {
@@ -59,20 +62,27 @@ final class AppState: ObservableObject {
         case paused
     }
 
+    /// Triangle indices per piece, cached for rendering simulated cloth
+    var clothIndices: [UUID: [UInt32]] = [:]
+
     func startSimulation() {
         guard simulationState != .running else { return }
         simulationState = .running
 
-        // Initialize cloth states from pattern pieces if needed
+        // Initialize cloth states from pattern pieces using dense mesh
         for piece in scene.patternPieces {
             if clothStates[piece.id] == nil {
-                let mesh = triangulate(piece: piece)
+                let (positions, uvs, indices) = ClothMeshGenerator.generateClothMesh(
+                    piece: piece,
+                    spacing: 3.0 // 3cm spacing for reasonable particle count
+                )
                 let material = scene.materialForPiece(piece)
                 clothStates[piece.id] = ClothState.fromMesh(
-                    positions: mesh.positions,
-                    indices: mesh.indices,
+                    positions: positions,
+                    indices: indices,
                     material: material
                 )
+                clothIndices[piece.id] = indices
             }
         }
 
@@ -184,11 +194,107 @@ final class AppState: ObservableObject {
     // MARK: - Export
 
     func exportOBJ() {
-        // TODO: Show save panel, export simulated mesh
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.init(filenameExtension: "obj")!]
+        panel.nameFieldStringValue = "garment.obj"
+        panel.title = "Export 3D Garment (OBJ)"
+
+        panel.begin { [weak self] response in
+            guard response == .OK, let url = panel.url, let self = self else { return }
+            Task { @MainActor in
+                // Combine all piece meshes into one
+                var combined = TriangleMesh()
+                for piece in self.scene.patternPieces {
+                    if let state = self.clothStates[piece.id],
+                       let indices = self.clothIndices[piece.id] {
+                        // Use simulated positions
+                        let offset = UInt32(combined.positions.count)
+                        combined.positions.append(contentsOf: state.particles.map(\.position))
+                        combined.normals.append(contentsOf: [Normal3D](repeating: .zero, count: state.particles.count))
+                        combined.uvs.append(contentsOf: [TexCoord](repeating: .zero, count: state.particles.count))
+                        combined.indices.append(contentsOf: indices.map { $0 + offset })
+                    } else {
+                        // Use static placement
+                        let mesh = self.triangulate(piece: piece)
+                        let offset = UInt32(combined.positions.count)
+                        combined.positions.append(contentsOf: mesh.positions)
+                        combined.normals.append(contentsOf: mesh.normals)
+                        combined.uvs.append(contentsOf: mesh.uvs)
+                        combined.indices.append(contentsOf: mesh.indices.map { $0 + offset })
+                    }
+                }
+                combined.recomputeFlatNormals()
+
+                do {
+                    try OBJExporter.write(combined, to: url, name: "Cleo3D_Export")
+                } catch {
+                    print("OBJ export failed: \(error)")
+                }
+            }
+        }
     }
 
     func exportDXF() {
-        // TODO: Show save panel, export 2D patterns
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.init(filenameExtension: "dxf")!]
+        panel.nameFieldStringValue = "patterns.dxf"
+        panel.title = "Export 2D Patterns (DXF)"
+
+        panel.begin { [weak self] response in
+            guard response == .OK, let url = panel.url, let self = self else { return }
+            Task { @MainActor in
+                do {
+                    try DXFExporter.write(self.scene.patternPieces, to: url)
+                } catch {
+                    print("DXF export failed: \(error)")
+                }
+            }
+        }
+    }
+
+    // MARK: - Project Save/Load
+
+    func saveProject() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.init(filenameExtension: "cleo")!]
+        panel.nameFieldStringValue = "project.cleo"
+        panel.title = "Save Cleo 3D Project"
+
+        panel.begin { [weak self] response in
+            guard response == .OK, let url = panel.url, let self = self else { return }
+            Task { @MainActor in
+                do {
+                    let manifest = ProjectManifest(name: url.deletingPathExtension().lastPathComponent)
+                    let data = try ProjectSerializer.encode(scene: self.scene, manifest: manifest)
+                    try data.write(to: url)
+                } catch {
+                    print("Save failed: \(error)")
+                }
+            }
+        }
+    }
+
+    func openProject() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.init(filenameExtension: "cleo")!]
+        panel.title = "Open Cleo 3D Project"
+
+        panel.begin { [weak self] response in
+            guard response == .OK, let url = panel.url, let self = self else { return }
+            Task { @MainActor in
+                do {
+                    let data = try Data(contentsOf: url)
+                    let (scene, _) = try ProjectSerializer.decode(data: data)
+                    self.undoStack.removeAll()
+                    self.redoStack.removeAll()
+                    self.clothStates.removeAll()
+                    self.clothIndices.removeAll()
+                    self.scene = scene
+                } catch {
+                    print("Open failed: \(error)")
+                }
+            }
+        }
     }
 
     // MARK: - Helpers

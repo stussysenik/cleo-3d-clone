@@ -344,8 +344,11 @@ public enum GarmentTemplates {
             )
         }
 
-        // Set up default avatar with collision bodies
-        scene.avatar = Avatar(collisionBodies: Avatar.defaultCollisionBodies())
+        // Set up default avatar with visual mesh and collision bodies
+        scene.avatar = Avatar(
+            visualMesh: ProceduralAvatar.generate(),
+            collisionBodies: Avatar.defaultCollisionBodies()
+        )
 
         return scene
     }

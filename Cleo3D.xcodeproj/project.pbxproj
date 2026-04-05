@@ -1,0 +1,444 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A1A014903658085660538E7 /* Cleo3DImportExport in Frameworks */ = {isa = PBXBuildFile; productRef = FB3ACA79F34185BFDC0EF443 /* Cleo3DImportExport */; };
+		0B19A50AE02AB880A03B1816 /* InspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 447762B842087A56F4F9CE6E /* InspectorView.swift */; };
+		187AF37D7B683FA827E83A1A /* MainWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D8A7DCDAB16337C7272FA13 /* MainWindow.swift */; };
+		367C3F74DF815D9B1CC05D78 /* PatternEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF58DB5585E98467A03736C3 /* PatternEditorView.swift */; };
+		3ECC1DE82D9ACFD081DEF8D3 /* Cleo3DCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5E077611CF34B42C419CE8C2 /* Cleo3DCore */; };
+		471DFF2CA2CA46B3C32FE3D1 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAB94DCFB63FEF4669A0772 /* AppState.swift */; };
+		872CC39EC4DD607075977F6E /* SimulationControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EE65F78DD6A0AFF4E775789 /* SimulationControlsView.swift */; };
+		8C10CE85C88DFDBEC3FF9AA0 /* Renderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292AB486DE10174A0730C94A /* Renderer.swift */; };
+		ACFD94466AF55C8BC6469D8F /* Viewport3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4233E6D799091856168F1DB /* Viewport3DView.swift */; };
+		B2C8F8F52054ECECC488209B /* Camera.swift in Sources */ = {isa = PBXBuildFile; fileRef = F69ACE5798F3A476AD1B15A9 /* Camera.swift */; };
+		C2E702DA9E6F62676F700955 /* Shaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 1014AF2E38E3F04DDE8576C8 /* Shaders.metal */; };
+		E8EDC06F2CA5D180EC82094E /* ToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C611463E77C00E1D2FD74C6 /* ToolbarView.swift */; };
+		F1DCBEBCA96AB2A1B2394524 /* Cleo3DApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F39F3A22D6291F98BD6382 /* Cleo3DApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0FAB94DCFB63FEF4669A0772 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		1014AF2E38E3F04DDE8576C8 /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Shaders.metal; sourceTree = "<group>"; };
+		292AB486DE10174A0730C94A /* Renderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Renderer.swift; sourceTree = "<group>"; };
+		2D8A7DCDAB16337C7272FA13 /* MainWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindow.swift; sourceTree = "<group>"; };
+		3C6D674862817C402A82B2A2 /* Cleo3D.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cleo3D.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		447762B842087A56F4F9CE6E /* InspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectorView.swift; sourceTree = "<group>"; };
+		475CB0AC480A6A24F287A31F /* cleo-3d-clone */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "cleo-3d-clone"; path = .; sourceTree = SOURCE_ROOT; };
+		5C611463E77C00E1D2FD74C6 /* ToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarView.swift; sourceTree = "<group>"; };
+		99AA86CD59F96AC5BE50B2F5 /* ShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShaderTypes.h; sourceTree = "<group>"; };
+		9EE65F78DD6A0AFF4E775789 /* SimulationControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationControlsView.swift; sourceTree = "<group>"; };
+		A4233E6D799091856168F1DB /* Viewport3DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Viewport3DView.swift; sourceTree = "<group>"; };
+		BBB93F2EC828ECF94748873A /* Cleo3D-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Cleo3D-Bridging-Header.h"; sourceTree = "<group>"; };
+		C5F39F3A22D6291F98BD6382 /* Cleo3DApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cleo3DApp.swift; sourceTree = "<group>"; };
+		EF58DB5585E98467A03736C3 /* PatternEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternEditorView.swift; sourceTree = "<group>"; };
+		F69ACE5798F3A476AD1B15A9 /* Camera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Camera.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C6E4B4AAC8A5D57C1B324087 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3ECC1DE82D9ACFD081DEF8D3 /* Cleo3DCore in Frameworks */,
+				0A1A014903658085660538E7 /* Cleo3DImportExport in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0EE98235356B3A95D2113635 /* Toolbar */ = {
+			isa = PBXGroup;
+			children = (
+				9EE65F78DD6A0AFF4E775789 /* SimulationControlsView.swift */,
+				5C611463E77C00E1D2FD74C6 /* ToolbarView.swift */,
+			);
+			path = Toolbar;
+			sourceTree = "<group>";
+		};
+		191E2577A33FFC9F85DA3CF3 /* Inspector */ = {
+			isa = PBXGroup;
+			children = (
+				447762B842087A56F4F9CE6E /* InspectorView.swift */,
+			);
+			path = Inspector;
+			sourceTree = "<group>";
+		};
+		4F26FDD04B1B3BBFCE623266 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0FAB94DCFB63FEF4669A0772 /* AppState.swift */,
+				C5F39F3A22D6291F98BD6382 /* Cleo3DApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		694220F7ACB97C0BDA1D525D /* Metal */ = {
+			isa = PBXGroup;
+			children = (
+				BBB93F2EC828ECF94748873A /* Cleo3D-Bridging-Header.h */,
+				292AB486DE10174A0730C94A /* Renderer.swift */,
+				1014AF2E38E3F04DDE8576C8 /* Shaders.metal */,
+				99AA86CD59F96AC5BE50B2F5 /* ShaderTypes.h */,
+			);
+			path = Metal;
+			sourceTree = "<group>";
+		};
+		95D6D466DCB586FCFF8BCCA5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3C6D674862817C402A82B2A2 /* Cleo3D.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9F10CA25DA540C3044694A36 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				475CB0AC480A6A24F287A31F /* cleo-3d-clone */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		B0B63F055075AF62B9D752EF /* PatternEditor */ = {
+			isa = PBXGroup;
+			children = (
+				EF58DB5585E98467A03736C3 /* PatternEditorView.swift */,
+			);
+			path = PatternEditor;
+			sourceTree = "<group>";
+		};
+		E18F5B8C68D2AD8DE9AD028C /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				4F26FDD04B1B3BBFCE623266 /* App */,
+				694220F7ACB97C0BDA1D525D /* Metal */,
+				E1BF00AB89E4CBB759C08E98 /* Views */,
+			);
+			name = Sources;
+			path = Cleo3D/Sources;
+			sourceTree = "<group>";
+		};
+		E1BF00AB89E4CBB759C08E98 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2D8A7DCDAB16337C7272FA13 /* MainWindow.swift */,
+				191E2577A33FFC9F85DA3CF3 /* Inspector */,
+				B0B63F055075AF62B9D752EF /* PatternEditor */,
+				0EE98235356B3A95D2113635 /* Toolbar */,
+				E86FF9DECE4F5AF86B91A714 /* Viewport3D */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E86FF9DECE4F5AF86B91A714 /* Viewport3D */ = {
+			isa = PBXGroup;
+			children = (
+				F69ACE5798F3A476AD1B15A9 /* Camera.swift */,
+				A4233E6D799091856168F1DB /* Viewport3DView.swift */,
+			);
+			path = Viewport3D;
+			sourceTree = "<group>";
+		};
+		F2C505FA435BC109701B3DA1 = {
+			isa = PBXGroup;
+			children = (
+				9F10CA25DA540C3044694A36 /* Packages */,
+				E18F5B8C68D2AD8DE9AD028C /* Sources */,
+				95D6D466DCB586FCFF8BCCA5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FDD924F61B2229E503823D51 /* Cleo3D */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 92F661F6DD931B3A6638C49E /* Build configuration list for PBXNativeTarget "Cleo3D" */;
+			buildPhases = (
+				F0E63E44F0306812ABE43FEB /* Sources */,
+				C6E4B4AAC8A5D57C1B324087 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Cleo3D;
+			packageProductDependencies = (
+				5E077611CF34B42C419CE8C2 /* Cleo3DCore */,
+				FB3ACA79F34185BFDC0EF443 /* Cleo3DImportExport */,
+			);
+			productName = Cleo3D;
+			productReference = 3C6D674862817C402A82B2A2 /* Cleo3D.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3A3953C9B51655781EE9E92B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					FDD924F61B2229E503823D51 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F1AAB7633247A5108BB13127 /* Build configuration list for PBXProject "Cleo3D" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F2C505FA435BC109701B3DA1;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				996F052FA911C3D1F47F89A8 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 95D6D466DCB586FCFF8BCCA5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FDD924F61B2229E503823D51 /* Cleo3D */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F0E63E44F0306812ABE43FEB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				471DFF2CA2CA46B3C32FE3D1 /* AppState.swift in Sources */,
+				B2C8F8F52054ECECC488209B /* Camera.swift in Sources */,
+				F1DCBEBCA96AB2A1B2394524 /* Cleo3DApp.swift in Sources */,
+				0B19A50AE02AB880A03B1816 /* InspectorView.swift in Sources */,
+				187AF37D7B683FA827E83A1A /* MainWindow.swift in Sources */,
+				367C3F74DF815D9B1CC05D78 /* PatternEditorView.swift in Sources */,
+				8C10CE85C88DFDBEC3FF9AA0 /* Renderer.swift in Sources */,
+				C2E702DA9E6F62676F700955 /* Shaders.metal in Sources */,
+				872CC39EC4DD607075977F6E /* SimulationControlsView.swift in Sources */,
+				E8EDC06F2CA5D180EC82094E /* ToolbarView.swift in Sources */,
+				ACFD94466AF55C8BC6469D8F /* Viewport3DView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		18469C346BEB0F83063440CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		425DA8984D0BCD49738B0C76 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		4D617656949677E7490F01E7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_GENERATION_MODE = GeneratedByXcode;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleo3d.app;
+				PRODUCT_NAME = "Cleo 3D";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Cleo3D/Sources/Metal/Cleo3D-Bridging-Header.h";
+			};
+			name = Release;
+		};
+		64D80BB913DA50090DD85386 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_GENERATION_MODE = GeneratedByXcode;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleo3d.app;
+				PRODUCT_NAME = "Cleo 3D";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Cleo3D/Sources/Metal/Cleo3D-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		92F661F6DD931B3A6638C49E /* Build configuration list for PBXNativeTarget "Cleo3D" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				64D80BB913DA50090DD85386 /* Debug */,
+				4D617656949677E7490F01E7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F1AAB7633247A5108BB13127 /* Build configuration list for PBXProject "Cleo3D" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18469C346BEB0F83063440CC /* Debug */,
+				425DA8984D0BCD49738B0C76 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		996F052FA911C3D1F47F89A8 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5E077611CF34B42C419CE8C2 /* Cleo3DCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Cleo3DCore;
+		};
+		FB3ACA79F34185BFDC0EF443 /* Cleo3DImportExport */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Cleo3DImportExport;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3A3953C9B51655781EE9E92B /* Project object */;
+}
