@@ -345,3 +345,48 @@ IO Thread (async)
 | Metal compute shader complexity | Medium | Medium | Start with CPU solver, move to GPU when proven |
 | SwiftUI performance for 2D editor | Low | Medium | Fall back to AppKit NSView if needed |
 | Project format migration breaks | Low | High | Strong versioning + round-trip tests from day 1 |
+
+---
+
+## Implementation Status (as of 2026-04-05)
+
+### What Was Built
+
+| Component | Planned | Actual | Delta |
+|-----------|---------|--------|-------|
+| Metal render pipeline | Blinn-Phong, multi-pass | Blinn-Phong, single pass with grid | Wireframe overlay deferred |
+| 3D viewport | MTKView + orbital camera | ViewportMetalView subclass + OrbitalCamera | Mouse handling via NSView subclass (better than planned) |
+| 2D pattern editor | SwiftUI Canvas | SwiftUI Canvas with grid, piece rendering, seam lines | On target |
+| Inspector | SwiftUI Form | SwiftUI with piece/material/seam sections | On target |
+| Scene graph | Full node hierarchy | Flat Scene struct with arrays | Simpler than planned — sufficient for MVP |
+| XPBD solver | GPU compute | CPU only (66ms/2500 particles) | Metal compute deferred, CPU works for validation |
+| Cloth mesh gen | Grid-based with polygon clipping | ClothMeshGenerator with point-in-polygon | On target |
+| Avatar | OBJ import | ProceduralAvatar (sphere+capsule mesh gen) | Better for zero-dependency first launch |
+| Materials | 5 presets | 5 presets (silk, cotton, denim, leather, jersey) | On target |
+| Garment templates | None planned initially | T-shirt, hoodie, tote bag | Added per user request |
+| Serialization | ZIP archive | Flat JSON | Simpler, sufficient for MVP data sizes |
+| Triple buffering | Planned for render | Not yet implemented | Single-buffer works at current complexity |
+
+### Key Architectural Decisions Made During Build
+
+1. **Scene is a struct, not a class** — Value semantics make undo/redo trivial (snapshot the whole scene). Copy-on-write handles performance.
+
+2. **`Cleo3DCore.Scene` not `Scene`** — SwiftUI has its own `Scene` protocol. Full qualification required in app target.
+
+3. **Custom `ViewportMetalView` subclass** — Mouse handling via `NSViewRepresentable` coordinator didn't work (override methods aren't called on NSObject). Custom MTKView subclass is the correct pattern.
+
+4. **`simd_quatf` needs manual Codable** — Apple's simd quaternion type doesn't conform to Codable. Added manual encode/decode via component floats.
+
+5. **Fan triangulation for rendering, grid for simulation** — Viewport renders pattern pieces with simple fan triangulation (fast, sufficient for flat panels). Simulation uses ClothMeshGenerator's dense grid (many particles needed for physics).
+
+6. **`matrix_identity_float4x4` not `Matrix4x4(1)`** — The `simd_float4x4` initializer from scalar is ambiguous. Use the explicit identity constant.
+
+### Lines of Code
+
+```
+Swift source:     ~4,000 lines
+Metal shaders:       ~80 lines
+Tests:              ~350 lines
+Documentation:    ~2,000 lines
+Total:            ~6,500 lines
+```
