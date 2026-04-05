@@ -1,0 +1,55 @@
+name: Cleo3D
+options:
+  bundleIdPrefix: com.cleo3d
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "15.0"
+  defaultConfig: Debug
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+targets:
+  Cleo3D:
+    type: application
+    platform: macOS
+    sources:
+      - path: Cleo3D/Sources
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cleo3d.app
+        PRODUCT_NAME: "Cleo 3D"
+        INFOPLIST_GENERATION_MODE: GeneratedByXcode
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_OBJC_BRIDGING_HEADER: "Cleo3D/Sources/Metal/Cleo3D-Bridging-Header.h"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+    dependencies:
+      - package: Cleo3DPackage
+        product: Cleo3DCore
+      - package: Cleo3DPackage
+        product: Cleo3DImportExport
+
+packages:
+  Cleo3DPackage:
+    path: "."
+
+schemes:
+  Cleo3D:
+    build:
+      targets:
+        Cleo3D: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    archive:
+      config: Release
