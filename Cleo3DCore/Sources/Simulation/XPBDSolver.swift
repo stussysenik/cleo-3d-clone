@@ -58,7 +58,7 @@ public struct XPBDSolver: Sendable {
             for i in cloth.particles.indices where cloth.particles[i].inverseMass > 0 {
                 for body in collisionBodies {
                     if let projection = body.projectOut(cloth.particles[i].predicted) {
-                        cloth.particles[i].predicted = projection.position
+                        cloth.particles[i].predicted = projection.position + projection.normal * 0.5 // Small offset to prevent tunneling
                     }
                 }
             }
@@ -66,6 +66,14 @@ public struct XPBDSolver: Sendable {
             // 5. Update velocities and positions
             for i in cloth.particles.indices where cloth.particles[i].inverseMass > 0 {
                 cloth.particles[i].velocity = (cloth.particles[i].predicted - cloth.particles[i].position) / subDt
+
+                // Clamp velocity to prevent instability
+                let speed = length(cloth.particles[i].velocity)
+                let maxSpeed: Float = 500.0 // cm/s
+                if speed > maxSpeed {
+                    cloth.particles[i].velocity *= maxSpeed / speed
+                }
+
                 cloth.particles[i].position = cloth.particles[i].predicted
             }
         }

@@ -105,6 +105,7 @@ final class AppState: ObservableObject {
         simulationTimer?.invalidate()
         simulationTimer = nil
         clothStates.removeAll()
+        clothIndices.removeAll()
     }
 
     private func stepSimulation() {
